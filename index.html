@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inox Ferro | Serralharia Profissional</title>
+    <meta name="description" content="Serralharia Dinis e Claudia. Especialistas em inox e ferro. Gere o seu orçamento online de forma rápida e profissional.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <video autoplay muted loop playsinline id="login-video" oncanplay="this.style.opacity=1" onerror="handleVideoError()">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-welder-working-with-sparks-216-large.mp4" type="video/mp4">
+        </video>
+        <div class="login-overlay"></div>
+        <div class="card login-card">
+            <script>
+                function handleVideoError() {
+                    const video = document.getElementById('login-video');
+                    if (video) video.style.display = 'none';
+                    document.getElementById('login-screen').style.background = "url('login-bg.png') center/cover no-repeat";
+                }
+            </script>
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem; font-size: 2rem;">
+                <img src="logo.png" alt="Inox Ferro" style="height: 60px;">
+                <span>Inox Ferro</span>
+            </div>
+            <h2>Acesso Restrito</h2>
+            <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Utilizador" required>
+                <input type="password" id="password" placeholder="Palavra-passe" required>
+                <p id="login-error" class="login-error">Credenciais incorretas.</p>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <img src="logo.png" alt="Inox Ferro Logo">
+                    <span>Inox Ferro</span>
+                </div>
+                <div class="nav-links">
+                    <a href="javascript:void(0)" onclick="showInicio()">Início</a>
+                    <a href="javascript:void(0)" onclick="showSavedBudgetsList()">Orçamentos</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio" style="display: flex;">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Mestres em Inox e Ferro</h1>
+                    <p>Qualidade, precisão e durabilidade em cada projeto. Especialistas em soluções de serralharia por medida.</p>
+                    <div class="hero-btns">
+                        <button onclick="startNewBudget()" class="btn btn-primary">Começar Orçamento</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Budgets Section -->
+        <section id="meus-orcamentos" class="calculator-section" style="background: var(--bg-dark); display: none;">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Orçamentos Registados</h2>
+                    <p>Lista de todos os orçamentos criados, organizados por data.</p>
+                </div>
+                <div class="card">
+                    <div class="search-box">
+                        <input type="text" id="search-budgets-input" placeholder="Pesquisar orçamento por nome ou data (ex: 05/08/2026)...">
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Nome do Orçamento</th>
+                                    <th>Total</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="saved-budgets-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Budget Calculator Section -->
+        <section class="calculator-section" id="orcamento">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Calculadora de Orçamentos</h2>
+                    <p>Selecione os materiais e componentes para o seu projeto abaixo.</p>
+                </div>
+
+                <div class="calc-grid">
+                    <!-- Left: Price Table -->
+                    <div class="card">
+                        <div class="search-box">
+                            <input type="text" id="search-input" placeholder="Pesquisar materiais (ex: Tubo, Motor, Chapa)...">
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Material / Descrição</th>
+                                        <th>Preço</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="price-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right: Cart Summary -->
+                    <div class="card cart-card">
+                        <h3>Lista de Materiais</h3>
+                        <div id="cart-items" class="cart-items">
+                            <!-- Populated by JS -->
+                            <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Nenhum item selecionado.</p>
+                        </div>
+                        
+                        <div class="cart-total">
+                            <span>Total Estimado</span>
+                            <span id="cart-total-value">0.00€</span>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+                            <button onclick="generateQuote()" class="btn btn-primary" style="width: 100%;">Gerar Orçamento Profissional</button>
+                            <button onclick="if(confirm('Limpar o orçamento atual?')) { cart = []; currentBudgetId=null; currentBudgetName=''; updateCartUI(); }" class="btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">Limpar Tudo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Quote View -->
+    <div id="quote-modal" class="modal">
+        <div class="modal-content">
+            <div id="quote-details">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer no-print" style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                <button onclick="closeModal()" class="btn" style="background: #f1f5f9; color: #000;">Fechar</button>
+                <button onclick="saveCurrentBudget(true)" class="btn" style="background: #22c55e; color: #fff;">Guardar no Site</button>
+                <button onclick="printQuote()" class="btn btn-primary">Imprimir / PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer style="padding: 3rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+        <div class="container">
+            <p>&copy; 2024 Inox Ferro. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
